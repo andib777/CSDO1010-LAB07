@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webapp-frontend
+  namespace: csdo1010-lab07
+spec:
+  replicas: 2  # Two running instances
+  selector:
+    matchLabels:
+      app: webapp-frontend
+  template:
+    metadata:
+      labels:
+        app: webapp-frontend
+    spec:
+      # serviceAccountName: webapp-sa  # Use the ServiceAccount with cluster-admin privileges
+      containers:
+      - name: webapp-frontend-container
+        image: gcastill0/happy-animals:latest  # Your container image
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80  # Assuming your app listens on port 80

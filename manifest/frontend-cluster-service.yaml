@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: webapp-frontend
+  namespace: csdo1010-lab07
+  labels: 
+    app: webapp-frontend
+spec:
+  type: ClusterIP
+  selector:
+    app: webapp-frontend
+  ports:
+  - name: http
+    port: 80
+    targetPort: 80
